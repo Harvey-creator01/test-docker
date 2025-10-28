@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: wa-manager
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: ADMIN_TOKEN
+        value: asdsyuwhjey32hb4@u3hj #secret
+      - key: DATA_ROOT
+        value: /mnt/data
+      - key: BOT_IDS
+        value: bot1,bot2 # optional: auto-spawn bots
+      - key: CHROMIUM_PATH
+        value: /usr/bin/chromium
+      - key: NODE_OPTIONS
+        value: --max_old_space_size=256
